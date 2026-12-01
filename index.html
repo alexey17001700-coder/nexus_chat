@@ -1404,6 +1404,7 @@ function addMsg(chId, m, live){
         type: 'nexus_chat_message',
         chId: chId,
         nick: m.nick || '',
+        self: (m.id_user === me.id),
         text: m.type === 'text' ? String(m.text || '') : 'вложение'
       }, '*');
     } catch (e) {}
