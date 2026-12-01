@@ -1396,6 +1396,18 @@ function addMsg(chId, m, live){
   store[chId].push(m);
   if (store[chId].length > 120) store[chId] = store[chId].slice(-120);
   if (live) log('← принято от ' + (m.nick || '?') + ' в "' + chId + '"');
+  /* Весть родителю (Штабу): пришло новое сообщение — пусть кнопка
+     💬 nexus_chat пульсирует и показывает счётчик непрочитанных. */
+  if (live && window.parent && window.parent !== window) {
+    try {
+      window.parent.postMessage({
+        type: 'nexus_chat_message',
+        chId: chId,
+        nick: m.nick || '',
+        text: m.type === 'text' ? String(m.text || '') : 'вложение'
+      }, '*');
+    } catch (e) {}
+  }
   if (live && chId === cur) renderMsgs();
   if (live && chId !== cur){
     unread[chId] = (unread[chId] || 0) + 1;
